@@ -4,8 +4,8 @@ import { useLanguage } from "../i18n/useLanguage";
 const TIM = [
   "Dinar Nazwa",
   "Rifa Nuraeni",
-  "Nazwa Vidya Harvania",
   "Nailah Amalia Zaneti",
+  "Nazwa Vidya Harvania",
   "Syifa Destiana",
   "Qurrotu Ainina Febriyani",
 ].join(", ");
