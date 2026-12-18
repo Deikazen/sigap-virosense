@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #203f66;
+    background-color: #edf3f8;
+  }
+
+  html, body, #root {
+    min-width: 320px;
+    min-height: 100%;
+    margin: 0;
+  }
+
+  body {
+    min-height: 100vh;
+  }
+}
+
+/* Denyut halus tombol utama beranda */
+@keyframes hv-glow {
+  50% {
+    box-shadow: 0 8px 30px rgba(201, 151, 43, 0.6);
+  }
+}
+
+.hv-glow {
+  animation: hv-glow 2.8s ease-in-out infinite;
+}
+
+/* Ilustrasi beranda: cincin berputar, perisai berdenyut, mikroba mengapung */
+@keyframes hero-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes hero-bob {
+  50% {
+    transform: translateY(-9px);
+  }
+}
+@keyframes hero-wag {
+  50% {
+    transform: rotate(9deg);
+  }
+}
+@keyframes hero-bud {
+  50% {
+    transform: scale(1.14);
+  }
+}
+@keyframes hero-tw {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes hero-chk {
+  0% {
+    stroke-dashoffset: 60;
+  }
+  30%,
+  85% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: 60;
+  }
+}
+@keyframes hero-pulse {
+  50% {
+    transform: scale(1.045);
+  }
+}
+@keyframes hero-halo {
+  50% {
+    opacity: 0.6;
+    transform: scale(1.1);
+  }
+}
+
+.hero-ring {
+  transform-origin: 190px 125px;
+  animation: hero-spin 60s linear infinite;
+}
+.hero-ring.hero-r2 {
+  animation-direction: reverse;
+  animation-duration: 45s;
+}
+.hero-shield {
+  transform-origin: 190px 125px;
+  animation: hero-pulse 3.4s ease-in-out infinite;
+}
+.hero-halo {
+  transform-origin: 190px 125px;
+  animation: hero-halo 3.4s ease-in-out infinite;
+  opacity: 0.3;
+}
+.hero-fa,
+.hero-fb,
+.hero-fc,
+.hero-fd {
+  animation: hero-bob 5s ease-in-out infinite;
+}
+.hero-fb {
+  animation-duration: 6.2s;
+  animation-delay: -1.8s;
+}
+.hero-fc {
+  animation-duration: 4.4s;
+  animation-delay: -0.9s;
+}
+.hero-fd {
+  animation-duration: 5.6s;
+  animation-delay: -2.6s;
+}
+.hero-rot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hero-spin 28s linear infinite;
+}
+.hero-wag {
+  transform-box: fill-box;
+  transform-origin: right center;
+  animation: hero-wag 1.6s ease-in-out infinite;
+}
+.hero-bud {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: hero-bud 4s ease-in-out infinite;
+}
+.hero-tw {
+  animation: hero-tw 3s ease-in-out infinite;
+}
+.hero-d2 {
+  animation-delay: -1s;
+}
+.hero-d3 {
+  animation-delay: -2s;
+}
+.hero-chk {
+  stroke-dasharray: 60;
+  animation: hero-chk 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hv-glow,
+  .hero-ring,
+  .hero-shield,
+  .hero-halo,
+  .hero-fa,
+  .hero-fb,
+  .hero-fc,
+  .hero-fd,
+  .hero-rot,
+  .hero-wag,
+  .hero-bud,
+  .hero-tw,
+  .hero-chk {
+    animation: none;
+  }
+
+  .hero-chk {
+    stroke-dasharray: none;
+  }
+}
